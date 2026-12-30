@@ -269,5 +269,5 @@ footer { background: var(--sea); color: var(--on-sea-soft); padding: 0 var(--gut
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-.prose.privacy { display: block; max-width: 720px; } .prose.privacy h2 { margin: 36px 0 8px; font-size: 1.5rem; } .prose.privacy h2:first-child { margin-top: 0; }
+.prose.privacy { display: block; } .prose.privacy > * { max-width: 40em; } .prose.privacy h2 { margin: 36px 0 8px; font-size: 1.5rem; } .prose.privacy h2:first-child { margin-top: 0; }
 .privacy .tel { white-space: nowrap; } .prose.privacy p + p, .prose.privacy ul { margin-top: 12px; } .prose.privacy ul + p { margin-top: 12px; }
