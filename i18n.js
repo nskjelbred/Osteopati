@@ -11,6 +11,14 @@ window.I18N = {
   },
 
   en: {
+    'privacy.upd': 'Last updated 30 December 2026.',
+    'privacy.auto': 'We make no automated decisions about you and create no profile. We do not sell information.',
+    'privacy.rev': 'The front page shows short excerpts from public reviews on Google, without names. The legal basis is our interest in showing what others say (Article 6(1)(f)). If you wrote one of them and want it removed, get in touch and we will remove it.',
+    'privacy.revT': 'Reviews from Google',
+    'privacy.mapBasis': 'When you press “Show map”, you consent to Google receiving, among other things, your IP address (Article 6(1)(a)). Reload the page to remove the map.',
+    'privacy.logs': 'The legal basis for processing the IP address is our interest in a secure website that works (Article 6(1)(f)). How long the providers keep technical logs is described in the privacy policies of <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify</a>, <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> and <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener noreferrer">Proton</a>.',
+    'privacy.keep': 'Messages from the form are deleted from the mailbox no later than 12 months after our last contact. You can ask for them to be deleted sooner. Information that belongs in a patient record follows separate rules in health legislation.',
+    'privacy.keepT': 'How long is the information kept?',
     'privacy.rights': 'You can ask for access to the information about you, and for it to be corrected, deleted, restricted or handed over to you. You can also object to its use. Get in touch and we will help you. If you believe we are breaking the rules, you can complain to the <a href="https://www.datatilsynet.no/en/" target="_blank" rel="noopener noreferrer">Norwegian Data Protection Authority</a>.',
     'privacy.rightsT': 'Your rights',
     'privacy.whoGets': '<strong>Netlify</strong> and <strong>Cloudflare</strong> deliver the website and process, among other things, your IP address to show the page and protect it from abuse. Cloudflare also receives the form, and Cloudflare Turnstile checks that the sender is not a robot. Turnstile only loads when you start using the form. <strong>Proton</strong> in Switzerland provides the email service. Netlify and Cloudflare are American companies, so information may be processed outside the EEA. This takes place under the EU-U.S. Data Privacy Framework or the EU’s standard contractual clauses.',
@@ -170,6 +178,14 @@ window.I18N = {
   },
 
   de: {
+    'privacy.upd': 'Zuletzt aktualisiert am 30. Dezember 2026.',
+    'privacy.auto': 'Wir treffen keine automatisierten Entscheidungen über Sie und erstellen kein Profil. Wir verkaufen keine Daten.',
+    'privacy.rev': 'Die Startseite zeigt kurze Auszüge aus öffentlichen Google-Bewertungen, ohne Namen. Rechtsgrundlage ist unser Interesse, zu zeigen, was andere sagen (Art. 6 Abs. 1 lit. f DSGVO). Haben Sie eine davon geschrieben und möchten sie entfernen lassen, melden Sie sich, dann entfernen wir sie.',
+    'privacy.revT': 'Bewertungen von Google',
+    'privacy.mapBasis': 'Wenn Sie auf „Karte anzeigen“ klicken, willigen Sie ein, dass Google unter anderem Ihre IP-Adresse erhält (Art. 6 Abs. 1 lit. a DSGVO). Laden Sie die Seite neu, um die Karte zu entfernen.',
+    'privacy.logs': 'Rechtsgrundlage für die Verarbeitung der IP-Adresse ist unser Interesse an einer sicheren, funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Wie lange die Anbieter technische Protokolle aufbewahren, steht in den Datenschutzerklärungen von <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify</a>, <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> und <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener noreferrer">Proton</a>.',
+    'privacy.keep': 'Nachrichten aus dem Formular werden spätestens 12 Monate nach dem letzten Kontakt aus dem Postfach gelöscht. Sie können eine frühere Löschung verlangen. Für Daten, die in eine Patientenakte gehören, gelten eigene Regeln des Gesundheitsrechts.',
+    'privacy.keepT': 'Wie lange werden die Daten gespeichert?',
     'privacy.rights': 'Sie können Auskunft über Ihre Daten verlangen sowie deren Berichtigung, Löschung, Einschränkung oder Herausgabe. Sie können der Verwendung auch widersprechen. Melden Sie sich, wir helfen Ihnen. Wenn Sie meinen, dass wir gegen die Regeln verstoßen, können Sie sich bei der <a href="https://www.datatilsynet.no/en/" target="_blank" rel="noopener noreferrer">norwegischen Datenschutzbehörde</a> beschweren.',
     'privacy.rightsT': 'Ihre Rechte',
     'privacy.whoGets': '<strong>Netlify</strong> und <strong>Cloudflare</strong> stellen die Website bereit und verarbeiten dabei unter anderem Ihre IP-Adresse, um die Seite anzuzeigen und vor Missbrauch zu schützen. Cloudflare nimmt auch das Formular entgegen, und Cloudflare Turnstile prüft, dass kein Roboter sendet. Turnstile wird erst geladen, wenn Sie das Formular benutzen. <strong>Proton</strong> in der Schweiz stellt das E-Mail-Postfach bereit. Netlify und Cloudflare sind amerikanische Unternehmen, daher können Daten außerhalb des EWR verarbeitet werden. Dies geschieht auf Grundlage des EU-U.S. Data Privacy Framework oder der EU-Standardvertragsklauseln.',
