@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const mq = matchMedia('(prefers-color-scheme: dark)');
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -12,15 +11,6 @@
   const t = (key) => (I18N[root.dataset.lang] || {})[key] || I18N.nn[key];
 
   root.classList.add('js');
-
-  // === Theme ===
-  const themeBtn = document.getElementById('theme-btn');
-  const isDark = () => (root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light')) === 'dark';
-  themeBtn?.addEventListener('click', () => {
-    const mode = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', mode);
-    store.set('theme', mode);
-  });
 
   // === Mobile menu ===
   const menuBtn = document.getElementById('menu-btn');
@@ -99,6 +89,90 @@
   if (LANGS.includes(fromUrl)) store.set('lang', fromUrl);
   setLang(LANGS.includes(root.dataset.lang) ? root.dataset.lang : 'nn');
 
+  // === Map: nothing is fetched from Google until the visitor asks for it ===
+  const map = document.getElementById('map');
+  const mapBtn = document.getElementById('map-btn');
+  if (map && mapBtn) {
+    mapBtn.hidden = false;
+    mapBtn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = map.dataset.src;
+      f.title = map.querySelector('h3').textContent;
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.allowFullscreen = true;
+      map.append(f);
+      f.focus();
+    });
+  }
+
+  // === Header gets a solid background once the page is scrolled ===
+  const head = document.querySelector('.site-header');
+  const onScroll = () => head.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // === Contact form: shown only when a Turnstile key is set; nothing is loaded until it is used ===
+  const form = document.getElementById('skjema');
+  const demo = location.protocol === 'file:'; // opened from disk: show the form, send nothing
+  if (form && (form.dataset.sitekey || demo)) {
+    form.hidden = false;
+    document.querySelectorAll('.hero .btn-primary').forEach(a => { a.href = '#kontakt'; });
+    document.getElementById('mail-btn').hidden = true;
+    const guard = document.getElementById('f-guard');
+    const elm = (n) => form.elements[n];
+    const status = document.getElementById('f-status');
+    const send = form.querySelector('[type=submit]');
+    let widget, ready;
+    const loadCheck = () => ready ??= new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = () => { widget = turnstile.render('#f-check', { sitekey: form.dataset.sitekey, language: root.dataset.lang === 'nn' ? 'nb' : root.dataset.lang, size: 'flexible', action: 'kontakt', theme: 'light', callback: () => guard.classList.add('ready') }); guard.classList.add('loaded'); ok(); };
+      s.onerror = () => { ready = null; no(); };
+      document.head.append(s);
+    });
+    const token = async () => {
+      await loadCheck();
+      for (let i = 0; i < 60; i++) {
+        const v = turnstile.getResponse(widget);
+        if (v) return v;
+        await new Promise(r => setTimeout(r, 500));
+      }
+      throw new Error('no token');
+    };
+    if (!demo) form.addEventListener('focusin', () => loadCheck().catch(() => {}), { once: true });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(['topic', 'name', 'contact', 'message', 'website'].map(n => [n, form.elements[n].value.trim()]));
+      const contactOk = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(d.contact) || /^\+?[\d ()-]{8,20}$/.test(d.contact);
+      const needText = d.topic === 'spm' && !d.message;
+      form.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+      if (!d.name || !contactOk || needText) {
+        status.textContent = t('form.invalid');
+        const bad = elm(!d.name ? 'name' : !contactOk ? 'contact' : 'message');
+        bad.setAttribute('aria-invalid', 'true');
+        bad.focus();
+        return;
+      }
+      send.disabled = true;
+      form.classList.add('sending');
+      status.textContent = t('form.sending');
+      let code = 'failed';
+      if (demo) { await new Promise(r => setTimeout(r, 900)); code = 'demo'; } else try {
+        d.token = await token();
+        const r = await fetch('/api/kontakt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+        code = (await r.json()).code;
+        turnstile.reset(widget);
+      } catch (x) {}
+      form.classList.remove('sending');
+      if (code === 'ok' || code === 'demo') { // on failure the text stays, so nothing is lost
+        form.reset();
+        form.classList.add('sent');
+      }
+      status.textContent = code === 'demo' ? 'Førehandsvising: ingenting vart sendt.' : t(code === 'ok' ? 'form.ok' : code === 'invalid' ? 'form.invalid' : 'form.failed');
+      send.disabled = false;
+    });
+  }
+
   // === Close open menus on outside click / Escape ===
   document.addEventListener('click', (e) => {
     if (nav?.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
@@ -109,4 +183,22 @@
     if (nav?.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
     if (langMenu && !langMenu.hidden) { setLangMenu(false); langBtn.focus(); }
   });
+
+  // === Reviews ===
+  const quotes = [...document.querySelectorAll('#quotes figure:not([hidden])')];
+  if (quotes.length > 1) {
+    const box = document.querySelector('.reviews');
+    const turn = document.getElementById('turn');
+    const stop = turn.querySelector('button');
+    let at = 0, still = false, held = false;
+    const show = (i) => { at = i; quotes.forEach((q, n) => q.classList.toggle('on', n === i)); };
+    // Only seen when reached with the keyboard
+    stop.addEventListener('click', () => { still = !still; stop.setAttribute('aria-pressed', String(still)); });
+    ['mouseenter', 'focusin'].forEach(e => box.addEventListener(e, () => { held = true; }));
+    ['mouseleave', 'focusout'].forEach(e => box.addEventListener(e, () => { held = false; }));
+    box.classList.add('rolling');
+    turn.hidden = false;
+    show(0);
+    setInterval(() => { if (!still && !held && !document.hidden) show((at + 1) % quotes.length); }, 7000);
+  }
 })();

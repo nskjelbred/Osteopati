@@ -6,9 +6,8 @@
   <title data-i18n="about.title">Om meg – Ivar Otto Skjelbred | Osteopati Skjelbred</title>
 
   <meta name="description" content="Om Ivar Otto Skjelbred – bakgrunn, utdanning og erfaring." data-i18n-attr="content:about.description" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0b1e29" />
 
   <link rel="canonical" href="https://osteopati-skjelbred.no/om-meg" />
   <meta property="og:title" content="Om meg – Ivar Otto Skjelbred | Osteopati Skjelbred" />
@@ -24,30 +23,9 @@
 
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
-  <script>
-    // Theme and language are decided before the page is drawn; site.js does the rest.
-    (function (d) {
-      var L = ['nn', 'en', 'de'], l = null, s = null, t = null;
-      try { t = localStorage.getItem('theme'); s = localStorage.getItem('lang'); } catch (e) {}
-      if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
-      try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-      if (L.indexOf(l) < 0) l = L.indexOf(s) < 0 ? null : s;
-      if (!l) {
-        // Norwegian is the default; only German browsers switch automatically.
-        var n = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
-          .map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
-        var no = n.some(function (c) { return c === 'nb' || c === 'nn' || c === 'no'; });
-        l = !no && n.indexOf('de') >= 0 ? 'de' : 'nn';
-      }
-      d.setAttribute('data-lang', l);
-      if (l !== 'nn') {
-        d.lang = l;
-        d.classList.add('i18n-wait');
-        setTimeout(function () { d.classList.remove('i18n-wait'); }, 2500);
-      }
-    })(document.documentElement);
-  </script>
+  <script src="start.js"></script>
   <script src="i18n.js" defer></script>
   <script src="site.js" defer></script>
 </head>
@@ -56,13 +34,10 @@
   <a class="skip-link" href="#main-content" data-i18n="skip">Hopp til innhald</a>
 
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Til framsida – Osteopati Skjelbred" data-i18n-attr="aria-label:brand.home">
-        <span class="logo-tile"><img src="logo.svg" alt="" width="58" height="40" /></span>
-        <span class="brand-text">
-          <span class="brand-name">Osteopati Skjelbred</span>
-          <span class="brand-tagline" data-i18n="brand.tagline">Biodynamisk osteopati · Barneosteopati</span>
-        </span>
+        <span class="logo"><img src="figurar.svg" alt="" width="811" height="517" /></span>
+        <span>Osteopati Skjelbred</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Hovudmeny" data-i18n-attr="aria-label:nav.label">
@@ -84,11 +59,6 @@
         </ul>
       </div>
 
-      <button class="theme-btn" id="theme-btn" type="button" aria-label="Byt mellom lys og mørk modus" data-i18n-attr="aria-label:theme.toggle">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Opne meny">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -96,68 +66,61 @@
   </header>
 
   <main id="main-content">
+    <section class="me sea">
+      <div>
+        <h1>Ivar Otto Skjelbred</h1>
+        <p class="lead" data-i18n="about.lead">Osteopat D.O. i Noreg og Sveits, og Doctor of Physical Therapy frå USA.</p>
+        <p class="story" data-i18n="about.story">Eg begynte som fysioterapeut i Berlin i 1982. Sidan har nysgjerrigheita på korleis kroppen heng saman teke meg vidare til manuellterapi i Noreg, studium i USA og osteopati i Belgia. I dag arbeider eg i Lillesand, med både vaksne og born.</p>
+        <div class="links"><a class="btn" href="https://no.linkedin.com/in/dr-ivar-skjelbred-do-20038510" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn-profil for Ivar Otto Skjelbred (nytt vindauge)" data-i18n-attr="aria-label:index.linkedin">LinkedIn</a></div>
+      </div>
+      <div class="portrait"><img src="ivar-otto-skjelbred.jpg" alt="Portrett av Ivar Otto Skjelbred" data-i18n-attr="alt:portrait.alt" width="900" height="1384" /></div>
+      <ul class="years">
+        <li><strong>1982</strong><span data-i18n="about.k1">Fysioterapeut</span></li>
+        <li><strong>2000</strong><span data-i18n="about.k2">Osteopat D.O.</span></li>
+        <li><strong>2003</strong><span data-i18n="about.k3">Osteopati for born</span></li>
+      </ul>
+    </section>
 
-    <section class="page-hero">
-      <div class="container narrow profile">
-        <img class="portrait portrait-lg" src="ivar-otto-skjelbred.jpg" alt="Portrett av Ivar Otto Skjelbred" data-i18n-attr="alt:portrait.alt" width="176" height="176" />
-        <div>
-          <span class="eyebrow" data-i18n="nav.about">Om meg</span>
-          <h1>Ivar Otto Skjelbred</h1>
-          <p class="lead" data-i18n="about.lead">Osteopat D.O. i Noreg og Sveits, og Doctor of Physical Therapy frå USA.</p>
-          <div class="credentials">
-            <span class="chip" data-i18n="about.chipDO">Osteopat D.O. (Noreg &amp; Sveits)</span>
-            <span class="chip">Doctor of Physical Therapy (USA)</span>
-            <span class="chip" data-i18n="service.biodynamic">Biodynamisk osteopati</span>
-          </div>
-        </div>
+    <section class="path" aria-labelledby="path-title">
+      <div>
+        <h2 id="path-title" data-i18n="about.bgTitle">Bakgrunn og utdanning</h2>
+        <p class="lead" data-i18n="about.intro">Eg har ei solid forankring i manuell medisin og har teke vidareutdanning i biodynamisk osteopati i USA.</p>
+      </div>
+      <ol>
+        <li><span class="yr">1979–1982</span><div><h3 data-i18n="about.c1T">Fysioterapeut</h3><p data-i18n="about.c1">College of Physical Therapy i Berlin. Tysk diplom i 1982 og norsk i 1983.</p></div></li>
+        <li><span class="yr">1983–1987</span><div><h3 data-i18n="about.c2T">Spesialist i manuellterapi</h3><p data-i18n="about.c2">Norsk Fysioterapeutforbund, Oslo.</p></div></li>
+        <li><span class="yr">1992–1994</span><div><h3 data-i18n="about.c3T">Mastergrad i ortopedisk manuellterapi</h3><p data-i18n="about.c3">Utah Regents of Higher Education, Salt Lake City, USA.</p></div></li>
+        <li><span class="yr">1994–2000</span><div><h3 data-i18n="about.c4T">Osteopat D.O.</h3><p data-i18n="about.c4">The International Academy of Osteopathy (IAO) i Gent, Belgia.</p></div></li>
+        <li><span class="yr">1998–2002</span><div><h3 data-i18n="about.c5T">Doctor of Physical Therapy (DPT)</h3><p data-i18n="about.c5">Utah Regents of Higher Education, Salt Lake City, USA.</p></div></li>
+        <li><span class="yr">2001–2003</span><div><h3 data-i18n="about.c6T">Kranial osteopati for born</h3><p data-i18n="about.c6">Hos Dr. Viola Frymann ved Osteopathic Center for Children i San Diego, USA.</p></div></li>
+        <li><span class="yr">2006</span><div><h3 data-i18n="about.c7T">Biodynamisk osteopati</h3><p data-i18n="about.c7">Spesialisering hos Dr. James Jealous i USA, frå 2006.</p></div></li>
+        <li><span class="yr">2008</span><div><h3 data-i18n="about.c8T">Godkjend osteopat i Sveits</h3><p data-i18n="about.c8">Bestått interkantonal eksamen for osteopatar, med GDK-diplom.</p></div></li>
+        <li><span class="yr" data-i18n="about.c9Y">I dag</span><div><h3 data-i18n="about.c9T">Autorisert osteopat i Noreg</h3><p data-i18n="about.c9">Klinikk i Lillesand, for vaksne og born.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="belief sea" aria-labelledby="belief-title">
+      <div>
+        <h2 id="belief-title" data-i18n="about.howT">Slik arbeider eg</h2>
+        <p data-i18n="about.how">Eg har lang klinisk erfaring og legg vekt på eit respektfullt og lyttande møte. Behandlinga byggjer på innsikt i kroppens sjølvhelingsprosessar, i tråd med dei opphavlege prinsippa i osteopatisk medisin.</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 12px;">
-      <div class="container narrow">
-
-        <article class="card prose">
-          <div>
-            <h2 data-i18n="about.bgTitle">Bakgrunn og utdanning</h2>
-            <p class="sub" data-i18n="about.bgSub">Osteopat (Noreg &amp; Sveits), Doctor of Physical Therapy (USA)</p>
-          </div>
-          <p data-i18n="about.p1">
-            Ivar Otto Skjelbred har djup fagleg forankring i manuell medisin og har teke vidareutdanning i biodynamisk osteopati i USA.
-            Ivar har studert under framståande lærarar som Dr. Viola Frymann ved Osteopathic Center for Children i San Diego – eit klinisk og
-            undervisande senter i samarbeid med Western University of Health Sciences – samt Dr. James Jealous, ein leiande autoritet innan
-            tradisjonell osteopati og «Osteopathy in the Cranial Field».
-          </p>
-          <p data-i18n="about.p2">
-            Ivar er utdanna Doctor of Physical Therapy (DPT) i USA, og autorisert osteopat D.O. i både Noreg og Sveits. Med lang klinisk
-            erfaring kombinerer Ivar eit respektfullt og lyttande møte med pasienten med djup innsikt i kroppens sjølvhelingsprosessar – i tråd
-            med dei opphavlege prinsippa i osteopatisk medisin.
-          </p>
-        </article>
-
-        <div class="card cta-card">
-          <div>
-            <h2 data-i18n="about.ctaTitle">Vil du bestille time?</h2>
-            <p data-i18n="about.ctaText">Ta kontakt på e-post eller telefon.</p>
-          </div>
-          <div class="inline-actions">
-            <a href="mailto:osteopatiskjelbred@proton.me" class="btn btn-primary btn-sm" data-i18n="cta.email">Send e-post</a>
-            <a href="tel:+4798836655" class="btn btn-ghost btn-sm" data-i18n="phone">98 83 66 55</a>
-          </div>
-        </div>
-
-        <a href="index.html" class="back-link" data-i18n="back">&larr; Attende til framsida</a>
-      </div>
+    <section class="ways">
+      <div><h3 data-i18n="about.m1T">Alle aldrar er velkomne</h3><p data-i18n="about.m1">Frå nyfødde til eldre. Eg har eiga vidareutdanning i osteopati for born.</p></div>
+      <div><h3 data-i18n="about.m2T">Hendene er verktøyet</h3><p data-i18n="about.m2">Eg brukar ikkje medisinar eller apparat. Med hendene kjenner eg etter spenningar og stader som rører seg mindre fritt.</p></div>
+      <div><h3 data-i18n="about.m3T">Kroppen får tid</h3><p data-i18n="about.m3">Mange kjem fire til seks gonger, ofte med éi til seks veker imellom. Det varierer frå person til person, og vi vurderer det undervegs.</p></div>
     </section>
-
   </main>
 
   <footer>
-    <div class="container footer-inner">
+    <div class="footer-inner">
       <p><span data-i18n="footer.copy">&copy; 2026 Ivar Otto Skjelbred · Org.nr.</span>
         <a href="https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=929240839" target="_blank" rel="noopener noreferrer">929 240 839</a>
       </p>
       <p class="footer-links"><a href="om-meg.html" data-i18n="nav.about">Om meg</a><a href="personvern.html" data-i18n="nav.privacy">Personvern</a></p>
+          <p class="credit">Anatomi / Anatomy: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (tilpassa / adapted)</p>
     </div>
-  </footer>
+    </footer>
 </body>
 </html>
