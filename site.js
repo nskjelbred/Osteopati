@@ -31,6 +31,11 @@
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   }
 
+  // === Copyright year: follows the calendar, in every language ===
+  const year = String(Math.max(2026, new Date().getFullYear()));
+  document.querySelectorAll('[data-i18n="footer.copy"]').forEach(el => { el.textContent = el.textContent.replace('2026', year); });
+  Object.values(I18N).forEach(d => { if (d['footer.copy']) d['footer.copy'] = d['footer.copy'].replace('2026', year); });
+
   // === Language ===
   // The Norwegian text is the page markup itself. Remember it so we can switch back.
   const pairs = (el) => el.dataset.i18nAttr.split(',').map(p => p.split(':').map(s => s.trim()));
